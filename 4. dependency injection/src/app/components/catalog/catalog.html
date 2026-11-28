@@ -1,0 +1,80 @@
+<section class="catalog-shell">
+  <header class="catalog-header">
+    <div class="header-copy">
+      <span class="eyebrow">Angular DI Practice</span>
+      <h1>Studio Desk Catalog</h1>
+      <p>
+        Explore the storefront below, then practice Dependency Injection by creating a service and
+        injecting it into <code>CatalogService</code>.
+      </p>
+    </div>
+
+    <div class="cart-pill" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="8" cy="21" r="1" />
+        <circle cx="19" cy="21" r="1" />
+        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+      </svg>
+      <span>{{ cartCount() }}</span>
+      <span class="cart-label">{{ cartCount() === 1 ? 'item' : 'items' }}</span>
+      <span>· {{ cartTotal() | currency: 'USD' : 'symbol' : '1.0-0' }}</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        type="search"
+        placeholder="Search headphones, keyboards, lighting..."
+        [value]="searchQuery()"
+        (input)="onSearch($event)"
+        aria-label="Search products"
+      />
+    </div>
+
+    <div class="category-pills" role="tablist" aria-label="Filter by category">
+      @for (category of categories(); track category) {
+        <button
+          type="button"
+          class="pill"
+          [class.active]="selectedCategory() === category"
+          (click)="selectCategory(category)"
+        >
+          {{ category }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="results-bar">
+    <span>
+      Showing <strong>{{ filteredProducts().length }}</strong> of {{ products().length }} products
+    </span>
+    @if (selectedCategory() !== 'All' || searchQuery()) {
+      <button type="button" class="clear-btn" (click)="resetFilters()">Reset filters</button>
+    }
+  </div>
+
+  @if (filteredProducts().length > 0) {
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <app-product-card
+          [product]="product"
+          [addedIds]="cartIds()"
+          (addToCart)="toggleCart($event)"
+        />
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <h3>No products match your filter</h3>
+      <p>Try clearing your search or switching back to all categories.</p>
+      <button type="button" class="pill active" (click)="resetFilters()">Show all products</button>
+    </div>
+  }
+
+</section>

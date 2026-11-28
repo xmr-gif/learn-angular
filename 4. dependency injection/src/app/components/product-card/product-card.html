@@ -1,0 +1,110 @@
+<article class="card" [class.out-of-stock]="!product().inStock">
+  <div
+    class="card-media"
+    [style.--accent]="product().accentColor"
+  >
+    <div class="media-glow"></div>
+
+    <div class="media-top">
+      @if (product().badge; as badge) {
+        <span class="badge" [attr.data-badge]="badge.toLowerCase()">
+          {{ badge }}
+        </span>
+      } @else {
+        <span></span>
+      }
+
+      @if (discountPercent(); as pct) {
+        <span class="discount-pill">-{{ pct }}%</span>
+      }
+    </div>
+
+    <div class="media-icon" aria-hidden="true">
+      @switch (product().icon) {
+        @case ('headphones') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+          </svg>
+        }
+        @case ('lamp') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2h8l4 10H4L8 2Z" />
+            <path d="M12 12v6" />
+            <path d="M8 22h8" />
+            <path d="M9 18h6" />
+          </svg>
+        }
+        @case ('keyboard') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="14" x="2" y="5" rx="2" />
+            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h4M18 13h.01" />
+          </svg>
+        }
+        @case ('hub') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="16" height="8" rx="2" />
+            <path d="M8 12h.01M12 12h.01M16 12h.01M12 4v4M12 16v4" />
+          </svg>
+        }
+        @case ('stand') {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M7 20h10M12 16v4" />
+          </svg>
+        }
+        @default {
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="18" height="12" rx="2" />
+            <path d="M7 10h10M7 14h6" />
+          </svg>
+        }
+      }
+    </div>
+
+    <div class="stock-indicator" [class.in-stock]="product().inStock">
+      <span class="dot"></span>
+      {{ product().inStock ? 'In Stock' : 'Sold Out' }}
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="meta-row">
+      <span class="category-tag">{{ product().category }}</span>
+      <span class="rating" aria-label="Rating">
+        <svg viewBox="0 0 20 20" fill="currentColor" class="star">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+        <strong>{{ product().rating }}</strong>
+        <span class="reviews">({{ product().reviewsCount }})</span>
+      </span>
+    </div>
+
+    <h3 class="title">{{ product().name }}</h3>
+    <p class="description">{{ product().description }}</p>
+
+    <div class="card-footer">
+      <div class="price-group">
+        <span class="price">{{ product().price | currency: 'USD' : 'symbol' : '1.0-0' }}</span>
+        @if (product().originalPrice; as original) {
+          <span class="original-price">{{ original | currency: 'USD' : 'symbol' : '1.0-0' }}</span>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="action-btn"
+        [class.added]="isAdded()"
+        [disabled]="!product().inStock"
+        (click)="onAdd()"
+      >
+        @if (!product().inStock) {
+          Unavailable
+        } @else if (isAdded()) {
+          ✓ Added
+        } @else {
+          Add to Cart
+        }
+      </button>
+    </div>
+  </div>
+</article>
