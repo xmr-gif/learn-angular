@@ -2,16 +2,6 @@ import { Injectable } from '@angular/core';
 import { Product } from '../models/product.model';
 
 /**
- * CatalogService provides the product list for the CatalogComponent.
- *
- * PRACTICE TASK:
- * 1. Create a new service (for example: `DiscountService` or `LoggerService`)
- *    with `ng generate service services/discount`.
- * 2. Inject your new service into THIS `CatalogService` using either:
- *    - `private discountService = inject(DiscountService);`
- *    - OR `constructor(private discountService: DiscountService) {}`
- * 3. Use it inside `getProducts()` (e.g., apply a discount or log when products are loaded).
- *
  * NOTE ON @Injectable vs @Service:
  * Angular does NOT have a `@Service()` annotation/decorator (unlike Spring Boot).
  * In Angular, services use `@Injectable()`.

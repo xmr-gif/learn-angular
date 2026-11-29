@@ -1,43 +1,37 @@
-# 4. Dependency Injection (DI)
+# 4. L'injection de dépendances (Dependency Injection)
 
-> **One-sentence summary:** Dependency Injection lets classes ask Angular for the services they need instead of creating them manually with `new`.
+> **En une phrase :** L'injection de dépendances permet aux composants et services de demander à Angular les dépendances dont ils ont besoin au lieu de les instancier avec `new`.
 
-## 📖 Official Docs
+## 📖 Documentation officielle
 - [Angular Docs — Dependency Injection](https://angular.dev/guide/di)
 - [Angular Docs — Creating an Injectable Service](https://angular.dev/guide/di/creating-injectable-service)
 
 ---
 
-## 💡 The Concept (Simple Explanation)
-- **What it is:** A system where Angular creates and manages service instances and injects them into components or other services.
-- **Why we use it:** Keeps components focused on UI, shares state across components, and makes code easy to test.
-- **Key APIs:** `@Injectable({ providedIn: 'root' })`, `inject(MyService)`, and `providers: [...]`.
-- **`@Service` vs `@Injectable`:** Angular has **no** `@Service()` decorator (unlike Spring Boot). All services use `@Injectable()`. Adding `{ providedIn: 'root' }` creates one shared singleton app-wide; omitting it requires registering the service in `app.config.ts` or a component's `providers` array.
+## 💡 Le concept (en bref)
+- **Principe :** Angular crée, gère et partage automatiquement les instances de services.
+- **Pourquoi :** Garder les composants concentrés sur l'interface, partager un état commun et faciliter les tests.
+- **API clés :** `@Injectable({ providedIn: 'root' })`, `inject(MonService)` et `providers: [...]`.
+- **`@Service` vs `@Injectable` :** Il n'existe **pas** de décorateur `@Service()` en Angular (contrairement à Spring Boot). Tous les services utilisent `@Injectable()`. Avec `{ providedIn: 'root' }`, Angular crée un singleton partagé dans toute l'application ; sans `providedIn`, il faut déclarer le service dans `providers`.
 
 ---
 
-## 🛠️ Use Case in This Project
-- **Scenario:** **Studio Desk Catalog** — a product storefront with search, category filters, and a live shopping cart counter & total price.
-- **How DI is applied:**
-  - `src/app/services/catalog.service.ts` — provides the product list and categories (`@Injectable({ providedIn: 'root' })`).
-  - `src/app/services/cart.service.ts` — manages cart items, total item count, and total price using signals (`@Injectable({ providedIn: 'root' })`).
-  - `src/app/components/catalog/catalog.ts` — injects both `CatalogService` and `CartService` via `inject(...)` to render the grid and manage cart state.
+## 🛠️ Cas pratique dans ce projet
+- **Scénario :** **Studio Desk Catalog** — une boutique avec recherche, filtres par catégorie, compteur d'articles et total du panier en temps réel.
+- **Fichiers principaux :**
+  - `src/app/services/catalog.service.ts` — fournit la liste des produits et les catégories.
+  - `src/app/services/cart.service.ts` — gère le panier (`cartItems`), le nombre total d'articles (`totalItems`) et la somme (`totalPrice`) avec des signaux.
+  - `src/app/components/catalog/catalog.ts` — injecte `CatalogService` et `CartService` via `inject(...)`.
 
 ---
 
-## ✅ What I've Done
-- [x] Created `CartService` in `src/app/services/cart.service.ts` with `@Injectable({ providedIn: 'root' })`.
-- [x] Added signal-based state (`cartItems`) and computed values (`totalItems`, `totalPrice`, `itemIds`), plus `addProduct`, `removeProduct`, and `toggleProduct`.
-- [x] Injected `CartService` into `Catalog` (`src/app/components/catalog/catalog.ts`) and replaced the component's local cart state with `cartService` signals and `toggleProduct`.
-
-## 📝 What Has to Be Done
-- [ ] Display `cartTotal()` in `src/app/components/catalog/catalog.html` inside `.cart-pill` using `CurrencyPipe`.
-- [ ] Create a helper service (e.g., `DiscountService` or `LoggerService`) and inject it inside `CatalogService` (`src/app/services/catalog.service.ts`) to practice service-to-service DI.
-- [ ] Experiment with removing `providedIn: 'root'` from a service to observe `NullInjectorError`, then register it via component-level `providers: [...]`.
+## ✅ Ce qui a été fait
+- [x] Création de `CartService` (`@Injectable({ providedIn: 'root' })`) avec `totalItems`, `totalPrice`, `itemIds`, `addProduct`, `removeProduct` et `toggleProduct`.
+- [x] Injection de `CartService` dans `Catalog` pour gérer les clics sur *Add to Cart* et calculer le total.
 
 ---
 
-## 🚀 Run Locally
+## 🚀 Lancer le projet
 ```bash
 npm install
 ng serve
