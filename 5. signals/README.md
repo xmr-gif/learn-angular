@@ -81,6 +81,16 @@ Where `parentName = signal('')` in `App`: updating `name` inside `Form` updates 
 
 ---
 
+## Official Documentation & Resources
+
+- [Angular Signals Guide](https://angular.dev/guide/signals) — Core concepts: writable signals, `computed()`, and `effect()`.
+- [Model Inputs (`model()`)](https://angular.dev/guide/components/inputs#model-inputs) — Two-way binding between parent and child components.
+- [`signal()` API Reference](https://angular.dev/api/core/signal) — Creating and updating `WritableSignal`.
+- [`model()` API Reference](https://angular.dev/api/core/model) — Creating and typing `ModelSignal`.
+- [Template-Driven Forms (`NgModel`)](https://angular.dev/guide/forms/template-driven-forms) — Using `[(ngModel)]` with form inputs.
+
+---
+
 ## Development Server
 
 ```bash

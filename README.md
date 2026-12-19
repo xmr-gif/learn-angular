@@ -7,3 +7,4 @@ This is a personal learning repository introducing core Angular concepts step by
 
 ## 📂 Topics
 - `4. dependency injection` — Services, `@Injectable()`, and `inject()` through a Studio Desk Catalog & Cart app.
+- `5. signals` — Local state with `signal()` vs two-way bindable `model()` through a minimal 2-field form.
