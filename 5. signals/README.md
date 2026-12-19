@@ -1,4 +1,15 @@
-# 5. Angular Signals — `signal()` vs `model()`
+<p align="center">
+  <img src="../assets/angular-logo.svg" alt="Angular Logo" width="64" />
+</p>
+
+<h1 align="center">5. Angular Signals — <code>signal()</code> vs <code>model()</code></h1>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-20-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 20" />
+  <img src="https://img.shields.io/badge/Concept-Signals%20%26%20Model-4F46E5?style=flat-square" alt="Signals" />
+</p>
+
+---
 
 Ce projet met en pratique les **Signals Angular** à travers un formulaire minimal à deux champs dans [`src/app/form/form.ts`](src/app/form/form.ts) et [`src/app/form/form.html`](src/app/form/form.html).
 
@@ -81,7 +92,7 @@ Avec `parentName = signal('')` dans `App` : toute modification de `name` dans `F
 
 ---
 
-## Documentation officielle et ressources
+## Documentation officielle
 
 - [Guide Angular Signals](https://angular.dev/guide/signals) — Fonctionnement de `signal()`, `computed()` et `effect()`.
 - [Model Inputs (`model()`)](https://angular.dev/guide/components/inputs#model-inputs) — Liaison bidirectionnelle entre parent et enfant.
@@ -91,7 +102,7 @@ Avec `parentName = signal('')` dans `App` : toute modification de `name` dans `F
 
 ---
 
-## Lancer le serveur de développement
+## Lancer le projet
 
 ```bash
 npm install
