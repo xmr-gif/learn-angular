@@ -2,11 +2,11 @@
   <img src="../assets/angular-logo.svg" alt="Angular Logo" width="64" />
 </p>
 
-<h1 align="center">5. Angular Signals — <code>signal()</code> vs <code>model()</code></h1>
+<h1 align="center">5. Angular Signals : <code>signal()</code> vs <code>model()</code></h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Angular-20-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 20" />
-  <img src="https://img.shields.io/badge/Concept-Signals%20%26%20Model-4F46E5?style=flat-square" alt="Signals" />
+  <img src="https://img.shields.io/badge/Concept-Signals%20%26%20Model-8514F5?style=flat-square" alt="Signals" />
 </p>
 
 ---
@@ -24,7 +24,7 @@ Les deux champs utilisent volontairement **deux approches différentes** :
 
 ---
 
-## 1. `signal()` — État local au composant (`email`)
+## 1. `signal()` : état local au composant (`email`)
 
 `signal()` crée un signal modifiable (`WritableSignal<T>`) **strictement interne** au composant. Un composant parent ne peut pas s'y lier directement.
 
@@ -52,7 +52,7 @@ export class Form {
 
 ---
 
-## 2. `model()` — Signal avec liaison bidirectionnelle (`name`)
+## 2. `model()` : signal avec liaison bidirectionnelle (`name`)
 
 `model()` crée un `ModelSignal<T>`, c'est-à-dire un signal modifiable **qui génère automatiquement une paire `@Input()` / `@Output()`**. À l'intérieur du composant, il s'utilise comme un `signal()` ; à l'extérieur, le parent peut utiliser le *two-way binding* via `[(name)]`.
 
@@ -91,18 +91,18 @@ Avec `parentName = signal('')` dans `App` : toute modification de `name` dans `F
 | **Lecture (TS / HTML)** | `this.email()` / `{{ email() }}` | `this.name()` / `{{ name() }}` |
 | **Écriture / mise à jour** | `this.email.set('...')` / `.update(...)` | `this.name.set('...')` / `.update(...)` |
 | **Liaison `[(ngModel)]`** | `[(ngModel)]="email"` | `[(ngModel)]="name"` |
-| **Exposé au parent ?** | Non (état privé du composant) | Oui — via `[name]="..."`, `(nameChange)="..."` ou `[(name)]="..."` |
+| **Exposé au parent ?** | Non (état privé du composant) | Oui, via `[name]="..."`, `(nameChange)="..."` ou `[(name)]="..."` |
 | **Cas d'usage** | État géré uniquement par le composant | État partagé et synchronisé avec un composant parent |
 
 ---
 
 ## Documentation officielle
 
-- [Guide Angular Signals](https://angular.dev/guide/signals) — Fonctionnement de `signal()`, `computed()` et `effect()`.
-- [Model Inputs (`model()`)](https://angular.dev/guide/components/inputs#model-inputs) — Liaison bidirectionnelle entre parent et enfant.
-- [Référence API `signal()`](https://angular.dev/api/core/signal) — Création et typage d'un `WritableSignal`.
-- [Référence API `model()`](https://angular.dev/api/core/model) — Création et typage d'un `ModelSignal`.
-- [Template-Driven Forms (`NgModel`)](https://angular.dev/guide/forms/template-driven-forms) — Utilisation de `[(ngModel)]` sur les champs de formulaire.
+- [Guide Angular Signals](https://angular.dev/guide/signals) : fonctionnement de `signal()`, `computed()` et `effect()`.
+- [Model Inputs (`model()`)](https://angular.dev/guide/components/inputs#model-inputs) : liaison bidirectionnelle entre parent et enfant.
+- [Référence API `signal()`](https://angular.dev/api/core/signal) : création et typage d'un `WritableSignal`.
+- [Référence API `model()`](https://angular.dev/api/core/model) : création et typage d'un `ModelSignal`.
+- [Template-Driven Forms (`NgModel`)](https://angular.dev/guide/forms/template-driven-forms) : utilisation de `[(ngModel)]` sur les champs de formulaire.
 
 ---
 

@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Angular-20-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 20" />
-  <img src="https://img.shields.io/badge/Concept-Dependency%20Injection-4F46E5?style=flat-square" alt="Dependency Injection" />
+  <img src="https://img.shields.io/badge/Concept-Dependency%20Injection-8514F5?style=flat-square" alt="Dependency Injection" />
 </p>
 
 ---
@@ -28,7 +28,7 @@
 
 ## Cas pratique dans ce projet
 
-**Scénario :** **Studio Desk Catalog** — une boutique avec recherche, filtres par catégorie, compteur d'articles et total du panier en temps réel.
+**Scénario :** **Studio Desk Catalog**, une boutique avec recherche, filtres par catégorie, compteur d'articles et total du panier en temps réel.
 
 <p align="center">
   <img src="../assets/di-architecture.svg" alt="Schéma d'injection de dépendances du projet Studio Desk Catalog" width="760" />
@@ -49,8 +49,8 @@
 
 ## Documentation officielle
 
-- [Angular Docs — Dependency Injection](https://angular.dev/guide/di)
-- [Angular Docs — Creating an Injectable Service](https://angular.dev/guide/di/creating-injectable-service)
+- [Angular Docs : Dependency Injection](https://angular.dev/guide/di)
+- [Angular Docs : Creating an Injectable Service](https://angular.dev/guide/di/creating-injectable-service)
 
 ---
 
