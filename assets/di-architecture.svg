@@ -1,65 +1,122 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" fill="none">
-  <rect width="840" height="360" rx="12" fill="#FBFBFD" stroke="#E5E5EC" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" fill="none">
+  <!-- Dark Canvas -->
+  <rect width="880" height="420" rx="18" fill="#0B0B0E" />
 
-  <!-- Header -->
-  <text x="420" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#151519">
-    Injection de dépendances dans Studio Desk Catalog
+  <!-- Panel 1: Violet Bento Card -->
+  <rect x="20" y="20" width="840" height="182" rx="16" fill="#7C2AE8" />
+  <text x="44" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    1. Comment Angular injecte les services
   </text>
 
-  <!-- Root Injector -->
-  <rect x="210" y="58" width="420" height="60" rx="8" fill="#FFF0F3" stroke="#DD0031" stroke-width="1.5" />
-  <rect x="210" y="58" width="6" height="60" rx="3" fill="#DD0031" />
-  <text x="420" y="83" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#88001D">
-    Root Injector (Angular)
+  <!-- Root Injector Pill -->
+  <rect x="44" y="84" width="166" height="72" rx="12" fill="#F0084B" />
+  <text x="127" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+    Root Injector
   </text>
-  <text x="420" y="103" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#C3002F">
-    @Injectable({ providedIn: 'root' })
+  <text x="127" y="137" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#FFE4EA">
+    providedIn: 'root'
   </text>
 
-  <!-- Orthogonal Connectors: Injector -> Services -->
-  <path d="M420 118 V138 H225 V158" stroke="#DD0031" stroke-width="1.5" />
-  <polygon points="225,164 220.5,155 229.5,155" fill="#DD0031" />
-  <path d="M420 138 H615 V158" stroke="#DD0031" stroke-width="1.5" />
-  <polygon points="615,164 610.5,155 619.5,155" fill="#DD0031" />
+  <!-- Arrow 1 -> 2 -->
+  <line x1="222" y1="120" x2="256" y2="120" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="248,113 257,120 248,127" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 
-  <!-- CatalogService -->
-  <rect x="65" y="164" width="320" height="78" rx="8" fill="#FFFFFF" stroke="#D4D4DF" stroke-width="1.5" />
-  <rect x="65" y="164" width="320" height="4" rx="2" fill="#DD0031" />
-  <text x="225" y="191" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
+  <!-- Nested Translucent Container: Services -->
+  <rect x="268" y="68" width="352" height="114" rx="14" fill="#FFFFFF" fill-opacity="0.18" />
+  <text x="444" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    Singletons partagés
+  </text>
+
+  <!-- CatalogService Pill -->
+  <rect x="284" y="104" width="152" height="58" rx="10" fill="#FFFFFF" />
+  <text x="360" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
     CatalogService
   </text>
-  <text x="225" y="211" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#C3002F">
-    getProducts()  |  getCategories()
-  </text>
-  <text x="225" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" fill="#5A5A6B">
-    Données du catalogue et catégories
+  <text x="360" y="149" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#DD0031">
+    getProducts()
   </text>
 
-  <!-- CartService -->
-  <rect x="455" y="164" width="320" height="78" rx="8" fill="#FFFFFF" stroke="#D4D4DF" stroke-width="1.5" />
-  <rect x="455" y="164" width="320" height="4" rx="2" fill="#8514F5" />
-  <text x="615" y="191" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
+  <!-- CartService Pill -->
+  <rect x="452" y="104" width="152" height="58" rx="10" fill="#FFFFFF" />
+  <text x="528" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
     CartService
   </text>
-  <text x="615" y="211" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6D28D9">
-    totalItems  |  totalPrice  |  toggleProduct()
-  </text>
-  <text x="615" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" fill="#5A5A6B">
-    État du panier géré avec des signals
+  <text x="528" y="149" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#7C2AE8">
+    cartItems()
   </text>
 
-  <!-- Orthogonal Connectors: Services -> Catalog -->
-  <path d="M225 242 V262 H340 V278" stroke="#5A5A6B" stroke-width="1.5" />
-  <polygon points="340,284 335.5,275 344.5,275" fill="#5A5A6B" />
-  <path d="M615 242 V262 H500 V278" stroke="#5A5A6B" stroke-width="1.5" />
-  <polygon points="500,284 495.5,275 504.5,275" fill="#5A5A6B" />
+  <!-- Arrow 2 -> 3 -->
+  <line x1="632" y1="120" x2="666" y2="120" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="658,113 667,120 658,127" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
 
-  <!-- Catalog Component -->
-  <rect x="140" y="284" width="560" height="56" rx="8" fill="#F5F3FF" stroke="#8514F5" stroke-width="1.5" />
-  <text x="420" y="308" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
-    CatalogComponent (app-catalog)
+  <!-- Catalog Component Pill -->
+  <rect x="678" y="84" width="158" height="72" rx="12" fill="#F0084B" />
+  <text x="757" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+    Catalog
   </text>
-  <text x="420" y="327" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6D28D9">
-    inject(CatalogService)  &amp;  inject(CartService)
+  <text x="757" y="137" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#FFE4EA">
+    inject(...)
+  </text>
+
+  <!-- Panel 2: Dark Bento Card -->
+  <rect x="20" y="218" width="840" height="182" rx="16" fill="#16161B" stroke="#272730" stroke-width="1.5" />
+  <text x="44" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    2. Exemple concret : Studio Desk Catalog
+  </text>
+
+  <!-- Step 1: Catalog -->
+  <rect x="44" y="276" width="150" height="62" rx="12" fill="#DD0031" />
+  <text x="119" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+    Catalog
+  </text>
+  <text x="119" y="324" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#FFE4EA">
+    Composant parent
+  </text>
+
+  <!-- Arrow -->
+  <line x1="204" y1="307" x2="238" y2="307" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="230,300 239,307 230,314" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Step 2: CatalogService -->
+  <rect x="250" y="276" width="166" height="62" rx="12" fill="#7C2AE8" />
+  <text x="333" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+    CatalogService
+  </text>
+  <text x="333" y="324" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#EDE9FE">
+    Liste des produits
+  </text>
+
+  <!-- Arrow -->
+  <line x1="426" y1="307" x2="460" y2="307" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="452,300 461,307 452,314" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Step 3: ProductCard -->
+  <rect x="472" y="276" width="154" height="62" rx="12" fill="#FFFFFF" />
+  <text x="549" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#151519">
+    ProductCard
+  </text>
+  <text x="549" y="324" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#5A5A6B">
+    Clic Add to Cart
+  </text>
+
+  <!-- Arrow -->
+  <line x1="636" y1="307" x2="670" y2="307" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="662,300 671,307 662,314" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Step 4: CartService -->
+  <rect x="682" y="276" width="154" height="62" rx="12" fill="#DD0031" />
+  <text x="759" y="305" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+    CartService
+  </text>
+  <text x="759" y="324" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#FFE4EA">
+    toggleProduct()
+  </text>
+
+  <!-- Return Signal Line (like ACK line in reference) -->
+  <path d="M759 344 V372 H119 V348" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <polyline points="112,356 119,346 126,356" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <rect x="330" y="360" width="220" height="22" rx="11" fill="#16161B" />
+  <text x="440" y="375" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#E4E4EE">
+    totalItems() &amp; totalPrice()
   </text>
 </svg>

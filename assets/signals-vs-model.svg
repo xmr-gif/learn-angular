@@ -1,84 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" fill="none">
-  <rect width="840" height="360" rx="12" fill="#FBFBFD" stroke="#E5E5EC" stroke-width="1" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" fill="none">
+  <!-- Dark Canvas -->
+  <rect width="880" height="420" rx="18" fill="#0B0B0E" />
 
-  <!-- Header -->
-  <text x="420" y="36" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#151519">
-    Comparaison entre signal() et model() dans Form
+  <!-- Panel 1: Dark Bento Card (signal) -->
+  <rect x="20" y="20" width="840" height="182" rx="16" fill="#16161B" stroke="#272730" stroke-width="1.5" />
+  <text x="44" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    1. signal('') : état local dans Form (champ email)
   </text>
 
-  <!-- Left Column: signal() -->
-  <rect x="36" y="56" width="368" height="282" rx="10" fill="#FFFFFF" stroke="#D4D4DF" stroke-width="1.25" />
-  <rect x="36" y="56" width="368" height="4" rx="2" fill="#DD0031" />
-  <text x="220" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
-    1. signal('') : champ email (local)
+  <!-- App (Parent) disconnected -->
+  <rect x="44" y="84" width="150" height="72" rx="12" fill="#23232C" stroke="#454554" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text x="119" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#A1A1B5">
+    App (Parent)
+  </text>
+  <text x="119" y="137" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#78788D">
+    &lt;app-form /&gt;
   </text>
 
-  <!-- Parent box (disconnected) -->
-  <rect x="64" y="104" width="312" height="46" rx="8" fill="#F7F7FA" stroke="#D4D4DF" stroke-dasharray="4 3" />
-  <text x="220" y="124" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#151519">
-    Parent (App) : &lt;app-form /&gt;
-  </text>
-  <text x="220" y="140" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" fill="#5A5A6B">
-    Aucune liaison directe vers email
+  <!-- Blocked indicator -->
+  <line x1="204" y1="120" x2="256" y2="120" stroke="#454554" stroke-width="2" stroke-dasharray="4 4" />
+  <circle cx="230" cy="120" r="12" fill="#DD0031" />
+  <path d="M225 115 L235 125 M235 115 L225 125" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Form Container (Angular Red) -->
+  <rect x="268" y="68" width="388" height="114" rx="14" fill="#DD0031" />
+  <text x="462" y="90" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    Composant Form (portée interne)
   </text>
 
-  <!-- Boundary line -->
-  <line x1="64" y1="172" x2="376" y2="172" stroke="#E5E5EC" stroke-width="1.5" />
-  <rect x="164" y="162" width="112" height="20" rx="10" fill="#F7F7FA" stroke="#E5E5EC" />
-  <text x="220" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#5A5A6B">
-    Portée interne
-  </text>
-
-  <!-- Child Form box -->
-  <rect x="64" y="194" width="312" height="124" rx="8" fill="#FFF0F3" stroke="#DD0031" stroke-width="1.25" />
-  <text x="220" y="218" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#88001D">
+  <!-- email signal pill -->
+  <rect x="284" y="104" width="166" height="58" rx="10" fill="#FFFFFF" />
+  <text x="367" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#151519">
     email = signal('')
   </text>
-  <rect x="86" y="232" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#F4B6C2" />
-  <text x="220" y="252" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#C3002F">
-    &lt;input [(ngModel)]="email" /&gt;
-  </text>
-  <rect x="86" y="274" width="268" height="30" rx="6" fill="#FFFFFF" stroke="#F4B6C2" />
-  <text x="220" y="293" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#C3002F">
-    &lt;p&gt;{{ email() }}&lt;/p&gt;
+  <text x="367" y="149" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#DD0031">
+    WritableSignal
   </text>
 
-  <!-- Right Column: model() -->
-  <rect x="436" y="56" width="368" height="282" rx="10" fill="#FFFFFF" stroke="#D4D4DF" stroke-width="1.25" />
-  <rect x="436" y="56" width="368" height="4" rx="2" fill="#8514F5" />
-  <text x="620" y="84" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
-    2. model('') : champ name (bidirectionnel)
+  <!-- Two-way arrow inside Form -->
+  <line x1="458" y1="133" x2="480" y2="133" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <polyline points="474,128 481,133 474,138" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- ngModel pill -->
+  <rect x="488" y="104" width="152" height="58" rx="10" fill="#FFFFFF" />
+  <text x="564" y="131" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#151519">
+    [(ngModel)]="email"
+  </text>
+  <text x="564" y="149" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#5A5A6B">
+    Champ input
   </text>
 
-  <!-- Parent box (connected) -->
-  <rect x="464" y="104" width="312" height="46" rx="8" fill="#F5F3FF" stroke="#8514F5" stroke-width="1.25" />
-  <text x="620" y="124" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#151519">
-    Parent (App) : parentName = signal('')
+  <!-- Arrow to Output -->
+  <line x1="666" y1="120" x2="698" y2="120" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="690,113 699,120 690,127" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Display Pill -->
+  <rect x="708" y="84" width="128" height="72" rx="12" fill="#FFFFFF" />
+  <text x="772" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#151519">
+    {{ email() }}
   </text>
-  <text x="620" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6D28D9">
-    &lt;app-form [(name)]="parentName" /&gt;
+  <text x="772" y="137" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#5A5A6B">
+    Affichage HTML
   </text>
 
-  <!-- Two-way vertical connector -->
-  <line x1="620" y1="154" x2="620" y2="190" stroke="#8514F5" stroke-width="1.75" />
-  <polygon points="620,151 615.5,160 624.5,160" fill="#8514F5" />
-  <polygon points="620,193 615.5,184 624.5,184" fill="#8514F5" />
-  <rect x="634" y="162" width="124" height="20" rx="10" fill="#F5F3FF" stroke="#DDD6FE" />
-  <text x="696" y="176" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="10.5" font-weight="600" fill="#6D28D9">
-    Two-way binding
+  <!-- Panel 2: Violet Bento Card (model) -->
+  <rect x="20" y="218" width="840" height="182" rx="16" fill="#7C2AE8" />
+  <text x="44" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    2. model('') : liaison bidirectionnelle avec le parent (champ name)
   </text>
 
-  <!-- Child Form box -->
-  <rect x="464" y="194" width="312" height="124" rx="8" fill="#F5F3FF" stroke="#8514F5" stroke-width="1.25" />
-  <text x="620" y="218" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#4C1D95">
+  <!-- App (Parent) connected -->
+  <rect x="44" y="282" width="150" height="72" rx="12" fill="#F0084B" />
+  <text x="119" y="314" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+    App (Parent)
+  </text>
+  <text x="119" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#FFE4EA">
+    parentName
+  </text>
+
+  <!-- Two-way arrow Parent <-> Form -->
+  <line x1="204" y1="318" x2="256" y2="318" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="212,311 203,318 212,325" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <polyline points="248,311 257,318 248,325" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <text x="230" y="302" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#FFFFFF">
+    [(name)]
+  </text>
+
+  <!-- Nested Translucent Container: Form -->
+  <rect x="268" y="266" width="388" height="114" rx="14" fill="#FFFFFF" fill-opacity="0.18" />
+  <text x="462" y="288" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    Composant Form (synchronisé)
+  </text>
+
+  <!-- name model pill -->
+  <rect x="284" y="302" width="166" height="58" rx="10" fill="#FFFFFF" />
+  <text x="367" y="329" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#151519">
     name = model('')
   </text>
-  <rect x="486" y="232" width="268" height="32" rx="6" fill="#FFFFFF" stroke="#DDD6FE" />
-  <text x="620" y="252" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6D28D9">
-    &lt;input [(ngModel)]="name" /&gt;
+  <text x="367" y="347" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#7C2AE8">
+    ModelSignal
   </text>
-  <rect x="486" y="274" width="268" height="30" rx="6" fill="#FFFFFF" stroke="#DDD6FE" />
-  <text x="620" y="293" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#6D28D9">
-    &lt;p&gt;{{ name() }}&lt;/p&gt;
+
+  <!-- Arrow inside Form -->
+  <line x1="458" y1="331" x2="480" y2="331" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <polyline points="474,326 481,331 474,336" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- ngModel pill -->
+  <rect x="488" y="302" width="152" height="58" rx="10" fill="#FFFFFF" />
+  <text x="564" y="329" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#151519">
+    [(ngModel)]="name"
+  </text>
+  <text x="564" y="347" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#5A5A6B">
+    Champ input
+  </text>
+
+  <!-- Arrow to Output -->
+  <line x1="666" y1="318" x2="698" y2="318" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="690,311 699,318 690,325" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Display Pill -->
+  <rect x="708" y="282" width="128" height="72" rx="12" fill="#F0084B" />
+  <text x="772" y="314" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#FFFFFF">
+    {{ name() }}
+  </text>
+  <text x="772" y="335" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#FFE4EA">
+    Affichage HTML
   </text>
 </svg>
