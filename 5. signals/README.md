@@ -1,17 +1,17 @@
 # 5. Angular Signals — `signal()` vs `model()`
 
-This project practices Angular Signals using a minimal two-field form in [`src/app/form/form.ts`](src/app/form/form.ts) and [`src/app/form/form.html`](src/app/form/form.html).
+Ce projet met en pratique les **Signals Angular** à travers un formulaire minimal à deux champs dans [`src/app/form/form.ts`](src/app/form/form.ts) et [`src/app/form/form.html`](src/app/form/form.html).
 
-The form intentionally uses **two different signal approaches** for its two fields:
+Les deux champs utilisent volontairement **deux approches différentes** :
 
-- `email` uses **`signal('')`**
-- `name` uses **`model('')`**
+- `email` utilise **`signal('')`**
+- `name` utilise **`model('')`**
 
 ---
 
-## 1. `signal()` — Local Component State (`email`)
+## 1. `signal()` — État local au composant (`email`)
 
-`signal()` creates a standard writable signal (`WritableSignal<T>`) that lives **inside** the component. Parent components cannot bind to it directly.
+`signal()` crée un signal modifiable (`WritableSignal<T>`) **strictement interne** au composant. Un composant parent ne peut pas s'y lier directement.
 
 ### TypeScript (`form.ts`)
 ```ts
@@ -29,17 +29,17 @@ export class Form {
 <p>{{ email() }}</p>
 ```
 
-### Parent Usage (`app.html`)
+### Utilisation dans le parent (`app.html`)
 ```html
-<!-- Parent cannot bind to `email` directly -->
+<!-- Le parent ne peut pas lier directement `email` -->
 <app-form />
 ```
 
 ---
 
-## 2. `model()` — Two-Way Bindable Signal (`name`)
+## 2. `model()` — Signal avec liaison bidirectionnelle (`name`)
 
-`model()` creates a `ModelSignal<T>`, which is a writable signal **plus** an automatic input/output pair. Inside the component it behaves like `signal()`, while outside the component a parent can two-way bind to it with `[(name)]`.
+`model()` crée un `ModelSignal<T>`, c'est-à-dire un signal modifiable **qui génère automatiquement une paire `@Input()` / `@Output()`**. À l'intérieur du composant, il s'utilise comme un `signal()` ; à l'extérieur, le parent peut utiliser le *two-way binding* via `[(name)]`.
 
 ### TypeScript (`form.ts`)
 ```ts
@@ -57,45 +57,45 @@ export class Form {
 <p>{{ name() }}</p>
 ```
 
-### Parent Usage (`app.html`)
+### Utilisation dans le parent (`app.html`)
 ```html
-<!-- Parent can two-way bind a signal to `name` -->
+<!-- Le parent peut lier un signal en two-way binding à `name` -->
 <app-form [(name)]="parentName" />
 ```
 
-Where `parentName = signal('')` in `App`: updating `name` inside `Form` updates `parentName` in `App`, and updating `parentName` in `App` updates `name` inside `Form`.
+Avec `parentName = signal('')` dans `App` : toute modification de `name` dans `Form` met à jour `parentName` dans `App`, et inversement.
 
 ---
 
-## Side-by-Side Syntax & Behavior Comparison
+## Comparaison syntaxique et comportementale
 
-| Feature | `signal('')` (`email`) | `model('')` (`name`) |
+| Critère | `signal('')` (`email`) | `model('')` (`name`) |
 | :--- | :--- | :--- |
 | **Import** | `import { signal } from '@angular/core';` | `import { model } from '@angular/core';` |
-| **Return type** | `WritableSignal<string>` | `ModelSignal<string>` |
-| **Read value in TS / HTML** | `this.email()` / `{{ email() }}` | `this.name()` / `{{ name() }}` |
-| **Set / update value** | `this.email.set('...')` / `.update(...)` | `this.name.set('...')` / `.update(...)` |
-| **Bind with `[(ngModel)]`** | `[(ngModel)]="email"` | `[(ngModel)]="name"` |
-| **Exposed to parent?** | No (private/local to component) | Yes — via `[name]="..."`, `(nameChange)="..."`, or `[(name)]="..."` |
-| **When to use** | State owned only by this component | State that a parent component also needs to read or control |
+| **Type retourné** | `WritableSignal<string>` | `ModelSignal<string>` |
+| **Lecture (TS / HTML)** | `this.email()` / `{{ email() }}` | `this.name()` / `{{ name() }}` |
+| **Écriture / mise à jour** | `this.email.set('...')` / `.update(...)` | `this.name.set('...')` / `.update(...)` |
+| **Liaison `[(ngModel)]`** | `[(ngModel)]="email"` | `[(ngModel)]="name"` |
+| **Exposé au parent ?** | Non (état privé du composant) | Oui — via `[name]="..."`, `(nameChange)="..."` ou `[(name)]="..."` |
+| **Cas d'usage** | État géré uniquement par le composant | État partagé et synchronisé avec un composant parent |
 
 ---
 
-## Official Documentation & Resources
+## Documentation officielle et ressources
 
-- [Angular Signals Guide](https://angular.dev/guide/signals) — Core concepts: writable signals, `computed()`, and `effect()`.
-- [Model Inputs (`model()`)](https://angular.dev/guide/components/inputs#model-inputs) — Two-way binding between parent and child components.
-- [`signal()` API Reference](https://angular.dev/api/core/signal) — Creating and updating `WritableSignal`.
-- [`model()` API Reference](https://angular.dev/api/core/model) — Creating and typing `ModelSignal`.
-- [Template-Driven Forms (`NgModel`)](https://angular.dev/guide/forms/template-driven-forms) — Using `[(ngModel)]` with form inputs.
+- [Guide Angular Signals](https://angular.dev/guide/signals) — Fonctionnement de `signal()`, `computed()` et `effect()`.
+- [Model Inputs (`model()`)](https://angular.dev/guide/components/inputs#model-inputs) — Liaison bidirectionnelle entre parent et enfant.
+- [Référence API `signal()`](https://angular.dev/api/core/signal) — Création et typage d'un `WritableSignal`.
+- [Référence API `model()`](https://angular.dev/api/core/model) — Création et typage d'un `ModelSignal`.
+- [Template-Driven Forms (`NgModel`)](https://angular.dev/guide/forms/template-driven-forms) — Utilisation de `[(ngModel)]` sur les champs de formulaire.
 
 ---
 
-## Development Server
+## Lancer le serveur de développement
 
 ```bash
 npm install
 ng serve
 ```
 
-Then open `http://localhost:4200/`.
+Puis ouvrir `http://localhost:4200/`.
