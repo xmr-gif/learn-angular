@@ -68,17 +68,20 @@ export class Form {
 
 ### Template (`form.html`)
 ```html
-<input type="text" placeholder="Name" [(ngModel)]="name" />
+<input type="text" placeholder="Name" />
 <p>{{ name() }}</p>
 ```
 
+> **Note :** Il est tout à fait possible d'ajouter `[(ngModel)]="name"` sur cet `<input>` (comme pour `email`) afin de lier directement la saisie utilisateur au `ModelSignal`.
+
 ### Utilisation dans le parent (`app.html`)
 ```html
-<!-- Le parent peut lier un signal en two-way binding à `name` -->
-<app-form [(name)]="parentName" />
+<main>
+  <app-form [(name)]="" />
+</main>
 ```
 
-Avec `parentName = signal('')` dans `App` : toute modification de `name` dans `Form` met à jour `parentName` dans `App`, et inversement.
+Dans le parent `App`, `[(name)]` illustre le *two-way binding* exposé par `model()` (en liant par exemple une propriété ou un signal du parent : `[(name)]="parentName"`). Toute modification de `name` dans `Form` met alors à jour `parentName` dans `App`, et inversement.
 
 ---
 
@@ -90,7 +93,7 @@ Avec `parentName = signal('')` dans `App` : toute modification de `name` dans `F
 | **Type retourné** | `WritableSignal<string>` | `ModelSignal<string>` |
 | **Lecture (TS / HTML)** | `this.email()` / `{{ email() }}` | `this.name()` / `{{ name() }}` |
 | **Écriture / mise à jour** | `this.email.set('...')` / `.update(...)` | `this.name.set('...')` / `.update(...)` |
-| **Liaison `[(ngModel)]`** | `[(ngModel)]="email"` | `[(ngModel)]="name"` |
+| **Liaison `[(ngModel)]`** | `[(ngModel)]="email"` | Possible aussi avec `[(ngModel)]="name"` |
 | **Exposé au parent ?** | Non (état privé du composant) | Oui, via `[name]="..."`, `(nameChange)="..."` ou `[(name)]="..."` |
 | **Cas d'usage** | État géré uniquement par le composant | État partagé et synchronisé avec un composant parent |
 

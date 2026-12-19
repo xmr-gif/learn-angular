@@ -72,11 +72,11 @@
 
   <!-- App (Parent) connected (Dark contrast pill) -->
   <rect x="44" y="282" width="136" height="72" rx="12" fill="#16161B" />
-  <text x="112" y="314" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
+  <text x="112" y="313" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">
     App (Parent)
   </text>
-  <text x="112" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#DDD6FE">
-    parentName
+  <text x="112" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#DDD6FE">
+    &lt;app-form [(name)] /&gt;
   </text>
 
   <!-- Two-way arrow Parent <-> Form -->
@@ -110,10 +110,10 @@
   <!-- ngModel pill -->
   <rect x="482" y="302" width="174" height="58" rx="10" fill="#FFFFFF" />
   <text x="569" y="328" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#151519">
-    [(ngModel)]="name"
+    &lt;input /&gt;
   </text>
-  <text x="569" y="347" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="600" fill="#5A5A6B">
-    Liaison bidirectionnelle
+  <text x="569" y="347" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#5A5A6B">
+    ou [(ngModel)]="name"
   </text>
 
   <!-- Arrow to Output -->
