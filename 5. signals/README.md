@@ -18,6 +18,10 @@ Les deux champs utilisent volontairement **deux approches différentes** :
 - `email` utilise **`signal('')`**
 - `name` utilise **`model('')`**
 
+<p align="center">
+  <img src="../assets/signals-vs-model.svg" alt="Comparaison visuelle entre signal() et model() dans Form" width="760" />
+</p>
+
 ---
 
 ## 1. `signal()` — État local au composant (`email`)

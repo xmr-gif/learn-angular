@@ -30,6 +30,10 @@
 
 **Scénario :** **Studio Desk Catalog** — une boutique avec recherche, filtres par catégorie, compteur d'articles et total du panier en temps réel.
 
+<p align="center">
+  <img src="../assets/di-architecture.svg" alt="Schéma d'injection de dépendances du projet Studio Desk Catalog" width="760" />
+</p>
+
 | Fichier | Rôle |
 | :--- | :--- |
 | [`src/app/services/catalog.service.ts`](src/app/services/catalog.service.ts) | Fournit la liste des produits et les catégories disponibles. |
