@@ -1,10 +1,45 @@
-# 🅰️ Learn Angular
+<p align="center">
+  <img src="assets/angular-logo.svg" alt="Angular Logo" width="84" />
+</p>
 
-> **« اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا »**
+<h1 align="center">Learn Angular</h1>
+
+<p align="center">
+  A hands-on notebook of small Angular projects built to learn one core concept at a time.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Angular-20-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 20" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Status-Learning%20in%20Progress-0F766E?style=flat-square" alt="Learning in Progress" />
+</p>
+
+---
+
+> **« اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا »**  
 > *"O Allah, I ask You for beneficial knowledge, goodly provision, and acceptable deeds."*
 
-This is a personal learning repository introducing core Angular concepts step by step. Each folder focuses on a specific topic with a simple explanation, official documentation links, and a hands-on mini-project to practice the concept in action.
+---
 
-## 📂 Topics
-- `4. dependency injection` — Services, `@Injectable()`, and `inject()` through a Studio Desk Catalog & Cart app.
-- `5. signals` — Local state with `signal()` vs two-way bindable `model()` through a minimal 2-field form.
+## About This Repository
+
+Rather than reading documentation in the abstract, each folder here is a standalone Angular app focused on a single idea—built, broken, styled, and refined until the concept clicks. Every module includes short notes, official documentation links, and runnable code.
+
+## Topics
+
+| # | Module | Focus |
+| :---: | :--- | :--- |
+| 04 | [`4. dependency injection`](4.%20dependency%20injection/) | Services, `@Injectable()`, and `inject()` in a Studio Desk Catalog & Cart app. |
+| 05 | [`5. signals`](5.%20signals/README.md) | Local state with `signal()` vs. two-way bindable `model()` in a minimal 2-field form. |
+
+## Running a Module Locally
+
+Pick any module folder, install its dependencies, and start the Angular dev server:
+
+```bash
+cd "5. signals"
+npm install
+ng serve
+```
+
+Then open `http://localhost:4200/` in your browser.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 250" fill="none">
+  <defs>
+    <linearGradient id="angularGradA" x1="25%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F0084B" />
+      <stop offset="50%" stop-color="#D6002F" />
+      <stop offset="100%" stop-color="#9E0022" />
+    </linearGradient>
+    <linearGradient id="angularGradB" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3D77" />
+      <stop offset="100%" stop-color="#C3002F" />
+    </linearGradient>
+  </defs>
+  <polygon points="125,12 228,48 212,186 125,238 38,186 22,48" fill="url(#angularGradA)" />
+  <polygon points="125,12 228,48 212,186 125,238" fill="url(#angularGradB)" opacity="0.45" />
+  <path d="M125 46L62 186h23.5l12.7-31.6h53.6L164.5 186H188L125 46zm18.5 89h-37L125 90.4 143.5 135z" fill="#FFFFFF" />
+</svg>
