@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import {Form} from './form/form';
+import { Component, signal } from '@angular/core';
+import { Form } from './form/form';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +7,6 @@ import {Form} from './form/form';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  userName = signal('');
+}
