@@ -1,0 +1,19 @@
+<article class="card">
+  <header class="card-header">
+    <ng-content select="[card-header]" />
+    <span class="placeholder-label">Card Header Slot</span>
+  </header>
+
+  <div class="card-body">
+    <ng-content />
+    <p class="placeholder-text">
+      This card is not connected to any projected content yet. Add
+      <code>&lt;ng-content /&gt;</code> here to project content from the parent!
+    </p>
+  </div>
+
+  <footer class="card-footer">
+    <ng-content select="[card-footer]" />
+    <span class="placeholder-label">Card Footer Slot</span>
+  </footer>
+</article>

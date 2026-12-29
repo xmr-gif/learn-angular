@@ -1,0 +1,19 @@
+<main class="shell">
+  <header class="page-header">
+    <span class="eyebrow">Angular Content Projection</span>
+    <h1>ng-content Practice</h1>
+    <p>
+      Both components below are currently rendered separately. Connect them by adding
+      <code>&lt;ng-content /&gt;</code> in <code>card.html</code> and nesting
+      <code>&lt;app-profile-badge /&gt;</code> inside <code>&lt;app-card&gt;</code>.
+    </p>
+  </header>
+
+  <section class="workspace">
+    <!-- Component 1: Card container (not using ng-content yet) -->
+    <app-card />
+
+    <!-- Component 2: Standalone content component (not projected inside app-card yet) -->
+    <app-profile-badge />
+  </section>
+</main>
