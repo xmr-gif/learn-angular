@@ -2,7 +2,7 @@
   <img src="../assets/angular-logo.svg" alt="Angular Logo" width="64" />
 </p>
 
-<h1 align="center">6. La directive <code>ng-content</code> (ELI5 : 80/20)</h1>
+<h1 align="center">6. La directive <code>ng-content</code></h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Angular-20-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular 20" />
@@ -47,6 +47,16 @@ Dans [`app.html`](src/app/app.html) (parent) :
 </app-card>
 ```
 
+**DOM généré :**
+
+```html
+<app-card>
+  <article class="card">
+    <app-profile-badge>...</app-profile-badge>
+  </article>
+</app-card>
+```
+
 L'enfant contrôle la mise en page et le style, tandis que le parent contrôle le contenu affiché.
 
 ---
@@ -85,9 +95,25 @@ Parent (`app.html`) :
 </app-card>
 ```
 
-- `header` (`select="h2"`) reçoit `<h2>Oussama</h2>`
-- `div.card-body` (`select="app-profile-badge"`) reçoit `<app-profile-badge />`
-- `footer` (`select="button"`) reçoit `<button>Contact me</button>`
+**DOM généré :**
+
+```html
+<app-card>
+  <article class="card">
+    <header class="card-header">
+      <h2>Oussama</h2>
+    </header>
+
+    <div class="card-body">
+      <app-profile-badge>...</app-profile-badge>
+    </div>
+
+    <footer class="card-footer">
+      <button>Contact me</button>
+    </footer>
+  </article>
+</app-card>
+```
 
 L'ordre dans le parent n'a aucune importance : c'est l'enfant qui décide où chaque élément s'affiche.
 
@@ -122,6 +148,26 @@ Parent (`app.html`) :
   <app-profile-badge />
 
   <button card-footer>Contact me</button>
+</app-card>
+```
+
+**DOM généré :**
+
+```html
+<app-card>
+  <article class="card">
+    <header class="card-header">
+      <h2 card-header>Developer Profile</h2>
+    </header>
+
+    <div class="card-body">
+      <app-profile-badge>...</app-profile-badge>
+    </div>
+
+    <footer class="card-footer">
+      <button card-footer>Contact me</button>
+    </footer>
+  </article>
 </app-card>
 ```
 
@@ -174,10 +220,17 @@ HTML du parent (`app.html`) :
 </app-list>
 ```
 
-Résultat :
-- Angular
-- Spring Boot
-- Docker
+**DOM généré :**
+
+```html
+<app-list>
+  <ul>
+    <li>Angular</li>
+    <li>Spring Boot</li>
+    <li>Docker</li>
+  </ul>
+</app-list>
+```
 
 **À retenir :** `ng-content` ne reçoit pas le tableau lui-même. C'est le parent qui boucle sur le tableau et projette les éléments générés. Si tu veux que l'enfant itère lui-même avec un modèle personnalisable, il faut utiliser `ng-template`, `TemplateRef` et `ngTemplateOutlet`.
 
@@ -205,7 +258,7 @@ Résultat :
 
 ---
 
-## L'essentiel (80/20)
+## L'essentiel
 
 - `@Input()` : passer des données.
 - `ng-content` : passer de l'interface (UI).
