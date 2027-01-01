@@ -5,10 +5,6 @@ import { environment } from '../../../environments/environment';
 
 export type QueryParams = Record<string, string | number | boolean | undefined>;
 
-/**
- * Thin, reusable wrapper around Angular's HttpClient.
- * Keeps base URL handling and query-parameter serialization in one place.
- */
 @Injectable({
   providedIn: 'root',
 })

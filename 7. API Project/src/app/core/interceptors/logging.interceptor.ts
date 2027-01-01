@@ -1,9 +1,6 @@
 import { HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { tap } from 'rxjs';
 
-/**
- * Logs every outgoing HTTP request and its response time in the browser console.
- */
 export const loggingInterceptor: HttpInterceptorFn = (req, next) => {
   const startedAt = performance.now();
 
