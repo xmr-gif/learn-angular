@@ -1,0 +1,74 @@
+<section class="explorer">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">Angular HttpClient &amp; Interceptors</span>
+      <h1>API Explorer</h1>
+      <p>
+        Open DevTools (<strong>Console</strong> &amp; <strong>Network</strong>) to inspect
+        <code>authInterceptor</code>, <code>loggingInterceptor</code>, and
+        <code>errorInterceptor</code> in action.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <select aria-label="Filter by User" (change)="filterByUser($event)">
+        <option value="">All users</option>
+        <option value="1">User #1</option>
+        <option value="2">User #2</option>
+        <option value="3">User #3</option>
+      </select>
+      <button type="button" class="btn-secondary" (click)="loadPosts()" [disabled]="isLoading()">
+        Refresh
+      </button>
+      <button type="button" class="btn-danger" (click)="simulateError()" [disabled]="isLoading()">
+        Test 404 Error
+      </button>
+    </div>
+  </header>
+
+  @if (errorMessage(); as error) {
+    <div class="error-banner" role="alert">
+      <strong>Interceptor caught an error:</strong> {{ error }}
+    </div>
+  }
+
+  <form class="create-card" (submit)="createPost($event)">
+    <h2>Create Post (POST /posts)</h2>
+    <div class="form-row">
+      <input
+        type="text"
+        placeholder="Post title..."
+        [value]="newTitle()"
+        (input)="newTitle.set($any($event.target).value)"
+      />
+      <input
+        type="text"
+        placeholder="Post body..."
+        [value]="newBody()"
+        (input)="newBody.set($any($event.target).value)"
+      />
+      <button type="submit" class="btn-primary" [disabled]="!newTitle().trim() || !newBody().trim() || isLoading()">
+        Send POST
+      </button>
+    </div>
+  </form>
+
+  @if (isLoading()) {
+    <p class="loading-state">Loading from JSONPlaceholder API...</p>
+  } @else {
+    <div class="posts-grid">
+      @for (post of posts(); track post.id) {
+        <article class="post-card">
+          <div class="post-meta">
+            <span class="badge">User #{{ post.userId }}</span>
+            <button type="button" class="delete-btn" (click)="deletePost(post.id)">
+              Delete
+            </button>
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.body }}</p>
+        </article>
+      }
+    </div>
+  }
+</section>
