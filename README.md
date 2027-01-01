@@ -32,6 +32,7 @@ Rather than reading documentation in the abstract, each folder here is a standal
 | 04 | [`4. dependency injection`](4.%20dependency%20injection/) | Services, `@Injectable()`, and `inject()` in a Studio Desk Catalog & Cart app. |
 | 05 | [`5. signals`](5.%20signals/README.md) | Local state with `signal()` vs. two-way bindable `model()` in a minimal 2-field form. |
 | 06 | [`6. ng-content directive`](6.%20ng-content%20directive/README.md) | Single-slot and multi-slot content projection with `Card` and `ProfileBadge`. |
+| 07 | [`7. API Project`](7.%20API%20Project/README.md) | `HttpClient`, typed `ApiService`, and functional interceptors (`auth`, `logging`, `error`). |
 
 ## Running a Module Locally
 

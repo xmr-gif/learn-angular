@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" fill="none">
+  <!-- Dark Canvas -->
+  <rect width="880" height="420" rx="18" fill="#0B0B0E" />
+
+  <!-- Panel 1: Violet Bento Card (Request Pipeline) -->
+  <rect x="20" y="20" width="840" height="190" rx="16" fill="#7C2AE8" />
+  <text x="44" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    1. Chaîne HTTP : du composant vers l'API
+  </text>
+
+  <!-- Step 1: PostsExplorer + PostsService -->
+  <rect x="44" y="84" width="142" height="76" rx="12" fill="#16161B" />
+  <text x="115" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">
+    PostsExplorer
+  </text>
+  <text x="115" y="137" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#DDD6FE">
+    PostsService
+  </text>
+
+  <!-- Arrow -->
+  <line x1="194" y1="122" x2="218" y2="122" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="211,115 219,122 211,129" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Step 2: ApiService -->
+  <rect x="226" y="84" width="132" height="76" rx="12" fill="#FFFFFF" />
+  <text x="292" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#151519">
+    ApiService
+  </text>
+  <text x="292" y="137" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#7C2AE8">
+    HttpClient
+  </text>
+
+  <!-- Arrow -->
+  <line x1="366" y1="122" x2="390" y2="122" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="383,115 391,122 383,129" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Nested Translucent Container: Interceptors -->
+  <rect x="398" y="68" width="290" height="114" rx="14" fill="#FFFFFF" fill-opacity="0.16" />
+  <text x="543" y="90" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">
+    withInterceptors([...])
+  </text>
+
+  <!-- 3 Interceptor Pills -->
+  <rect x="412" y="104" width="82" height="58" rx="9" fill="#FFFFFF" />
+  <text x="453" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#151519">
+    Auth
+  </text>
+  <text x="453" y="148" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#DD0031">
+    Bearer
+  </text>
+
+  <rect x="502" y="104" width="82" height="58" rx="9" fill="#FFFFFF" />
+  <text x="543" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#151519">
+    Logging
+  </text>
+  <text x="543" y="148" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#7C2AE8">
+    Timer ms
+  </text>
+
+  <rect x="592" y="104" width="82" height="58" rx="9" fill="#FFFFFF" />
+  <text x="633" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#151519">
+    Error
+  </text>
+  <text x="633" y="148" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600" fill="#DD0031">
+    retry(1)
+  </text>
+
+  <!-- Arrow -->
+  <line x1="696" y1="122" x2="720" y2="122" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+  <polyline points="713,115 721,122 713,129" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+  <!-- Step 4: REST API -->
+  <rect x="728" y="84" width="108" height="76" rx="12" fill="#DD0031" />
+  <text x="782" y="116" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">
+    REST API
+  </text>
+  <text x="782" y="137" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" fill="#FFE4EA">
+    JSONPlaceholder
+  </text>
+
+  <!-- Panel 2: Dark Bento Card (Architecture Layers) -->
+  <rect x="20" y="226" width="840" height="174" rx="16" fill="#16161B" stroke="#272730" stroke-width="1.5" />
+  <text x="44" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">
+    2. Rôle de chaque couche dans l'architecture
+  </text>
+
+  <!-- Card 1 -->
+  <rect x="44" y="280" width="188" height="96" rx="12" fill="#DD0031" />
+  <text x="138" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    authInterceptor
+  </text>
+  <text x="138" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#FFE4EA">
+    Clone la requête avec
+  </text>
+  <text x="138" y="352" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#FFFFFF">
+    Authorization: Bearer
+  </text>
+
+  <!-- Card 2 -->
+  <rect x="246" y="280" width="188" height="96" rx="12" fill="#7C2AE8" />
+  <text x="340" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    loggingInterceptor
+  </text>
+  <text x="340" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#EDE9FE">
+    Mesure la durée et
+  </text>
+  <text x="340" y="352" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#FFFFFF">
+    affiche statut + ms
+  </text>
+
+  <!-- Card 3 -->
+  <rect x="448" y="280" width="188" height="96" rx="12" fill="#FFFFFF" />
+  <text x="542" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#151519">
+    errorInterceptor
+  </text>
+  <text x="542" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#5A5A6B">
+    Retente 1 fois puis
+  </text>
+  <text x="542" y="352" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#DD0031">
+    normalise l'erreur
+  </text>
+
+  <!-- Card 4 -->
+  <rect x="650" y="280" width="186" height="96" rx="12" fill="#23232C" stroke="#383847" stroke-width="1.25" />
+  <text x="743" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#FFFFFF">
+    ApiService
+  </text>
+  <text x="743" y="334" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#A1A1B5">
+    Centralise baseUrl et
+  </text>
+  <text x="743" y="352" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#DDD6FE">
+    GET / POST / DELETE
+  </text>
+</svg>
